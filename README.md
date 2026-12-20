@@ -625,3 +625,22 @@ applyLanguage();
 
 </body>
 </html>
+
+<section class="player" id="discovery">
+    <h2>🔎 Découvrir de la musique</h2>
+
+    <p>Recherche un titre, un artiste ou un album.</p>
+
+    <form class="controls" id="searchForm">
+        <input
+            id="searchInput"
+            type="search"
+            placeholder="Ex : Gazo, Tiakola, Messi..."
+            required
+        >
+        <button type="submit">Rechercher</button>
+    </form>
+
+    <div id="searchMessage" aria-live="polite"></div>
+    <div id="searchResults" class="music-grid"></div>
+</section>
