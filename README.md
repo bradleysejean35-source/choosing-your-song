@@ -644,3 +644,51 @@ applyLanguage();
     <div id="searchMessage" aria-live="polite"></div>
     <div id="searchResults" class="music-grid"></div>
 </section>
+
+.music-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.music-card {
+    background: #30213e;
+    padding: 14px;
+    border-radius: 14px;
+    min-width: 0;
+}
+
+.music-card img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.music-card h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.music-card p {
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.music-card audio {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.music-card a {
+    display: inline-block;
+    color: #d5b5ff;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+#searchMessage {
+    color: #d5b5ff;
+    margin-top: 12px;
+}
