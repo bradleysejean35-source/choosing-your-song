@@ -692,3 +692,96 @@ applyLanguage();
     color: #d5b5ff;
     margin-top: 12px;
 }
+
+const searchForm = document.getElementById("searchForm");
+
+searchForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const query = document.getElementById("searchInput").value.trim();
+    const results = document.getElementById("searchResults");
+    const message = document.getElementById("searchMessage");
+
+    if (!query) return;
+
+    results.innerHTML = "";
+    message.textContent = "Recherche en cours...";
+
+    try {
+        const response = await fetch(
+            "https://itunes.apple.com/search?term=" +
+            encodeURIComponent(query) +
+            "&entity=song&limit=24"
+        );
+
+        if (!response.ok) {
+            throw new Error("Erreur de recherche");
+        }
+
+        const data = await response.json();
+
+        if (!data.results.length) {
+            message.textContent = "Aucun morceau trouvé.";
+            return;
+        }
+
+        message.textContent =
+            data.results.length + " morceaux trouvés.";
+
+        data.results.forEach(song => {
+            const card = document.createElement("article");
+            card.className = "music-card";
+
+            const cover = document.createElement("img");
+            cover.src = song.artworkUrl100.replace(
+                "100x100bb",
+                "300x300bb"
+            );
+            cover.alt = "Pochette de " + song.trackName;
+            cover.loading = "lazy";
+
+            const title = document.createElement("h3");
+            title.textContent = song.trackName;
+
+            const artist = document.createElement("p");
+            artist.textContent = song.artistName;
+
+            card.append(cover, title, artist);
+
+            if (song.previewUrl) {
+                const audio = document.createElement("audio");
+                audio.controls = true;
+                audio.preload = "none";
+                audio.src = song.previewUrl;
+
+                audio.addEventListener("play", () => {
+                    document.querySelectorAll(
+                        "#searchResults audio"
+                    ).forEach(other => {
+                        if (other !== audio) other.pause();
+                    });
+                });
+
+                card.appendChild(audio);
+            } else {
+                const unavailable = document.createElement("p");
+                unavailable.textContent =
+                    "Extrait non disponible.";
+                card.appendChild(unavailable);
+            }
+
+            const link = document.createElement("a");
+            link.href = song.trackViewUrl;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Voir le morceau ↗";
+
+            card.appendChild(link);
+            results.appendChild(card);
+        });
+
+    } catch (error) {
+        message.textContent =
+            "Impossible de charger les résultats. Réessaie.";
+    }
+});
